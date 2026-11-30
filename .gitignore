@@ -1,0 +1,29 @@
+# Python / tooling
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.coverage
+htmlcov/
+.mypy_cache/
+.ruff_cache/
+
+# Never commit Home Assistant state, sessions or captures
+.storage/
+**/.storage/
+secrets.yaml
+.env
+.env.*
+*session*.json
+state.json
+*.har
+*.saz
+*.pcap
+*.pcapng
+*.log
+*.db
+*.sqlite*
+*.apk
+*.aab
+qr*.png

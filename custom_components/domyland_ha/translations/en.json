@@ -1,0 +1,352 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Sign in with Yandex ID",
+        "description": "Enter the Yandex account you use to sign in to the Domyland app. A QR code to confirm the sign-in appears on the next step.",
+        "data": {
+          "account": "Yandex ID e-mail or login"
+        },
+        "data_description": {
+          "account": "For example, name@yandex.ru. Used to check that the QR code was confirmed by the right account."
+        }
+      },
+      "qr": {
+        "title": "Confirm sign-in",
+        "description": "Scan the QR code with a phone signed in to {account} and confirm the sign-in, then press Submit. If Home Assistant is open on that phone, open the [sign-in link]({link}). The code is valid for 10 minutes.",
+        "data": {
+          "qr": "Sign-in QR code"
+        }
+      },
+      "account_mismatch": {
+        "title": "Different Yandex account",
+        "description": "The sign-in was confirmed by {confirmed}, but you entered {account}. Nothing has been sent to Domyland yet.",
+        "menu_options": {
+          "use_confirmed": "Continue with {confirmed}",
+          "change_account": "Enter another account and get a new QR code"
+        }
+      },
+      "place": {
+        "title": "Choose a property",
+        "description": "Choose the apartment whose passes should be shown.",
+        "data": {
+          "place": "Property"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Domyland session expired",
+        "description": "Domyland rejected the stored session. Check the Yandex account and press Submit to get a QR code and sign in again.",
+        "data": {
+          "account": "Yandex ID e-mail or login"
+        }
+      }
+    },
+    "error": {
+      "invalid_account": "Enter a Yandex e-mail or login without spaces, for example name@yandex.ru.",
+      "not_confirmed": "The sign-in is not confirmed on the phone yet. Confirm it and press Submit again.",
+      "qr_expired": "The QR code expired. A new one is shown — scan it.",
+      "cannot_connect": "Could not reach Yandex. Try again."
+    },
+    "abort": {
+      "already_configured": "This place is already configured.",
+      "reauth_successful": "Sign-in updated.",
+      "no_places": "The Domyland account has no places.",
+      "cannot_connect": "Could not get a Yandex QR code.",
+      "exchange_failed": "Yandex confirmed the sign-in, but Domyland did not issue a session. Start again.",
+      "scenario_required": "Domyland requires an extra sign-in step (account choice or registration) that the integration does not support yet. Sign in once in the mobile app and retry.",
+      "place_not_available": "This integration's property is not available in the signed-in account."
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Domyland HA settings",
+        "menu_options": {
+          "relogin": "Sign in again or switch Yandex account",
+          "polling": "Update frequency"
+        }
+      },
+      "relogin": {
+        "title": "Sign in again with Yandex ID",
+        "description": "Enter the Yandex account. A QR code appears on the next step. Passes and entities are kept.",
+        "data": {
+          "account": "Yandex ID e-mail or login"
+        }
+      },
+      "qr": {
+        "title": "Confirm sign-in",
+        "description": "Scan the QR code with a phone signed in to {account} and confirm the sign-in, then press Submit. If Home Assistant is open on that phone, open the [sign-in link]({link}). The code is valid for 10 minutes.",
+        "data": {
+          "qr": "Sign-in QR code"
+        }
+      },
+      "account_mismatch": {
+        "title": "Different Yandex account",
+        "description": "The sign-in was confirmed by {confirmed}, but you entered {account}. Nothing has been sent to Domyland yet.",
+        "menu_options": {
+          "use_confirmed": "Continue with {confirmed}",
+          "change_account": "Enter another account and get a new QR code"
+        }
+      },
+      "polling": {
+        "title": "Update frequency",
+        "data": {
+          "scan_interval": "Polling interval"
+        },
+        "data_description": {
+          "scan_interval": "How often to read the pass list. This is polling, not push."
+        }
+      }
+    },
+    "error": {
+      "invalid_account": "Enter a Yandex e-mail or login without spaces, for example name@yandex.ru.",
+      "not_confirmed": "The sign-in is not confirmed on the phone yet. Confirm it and press Submit again.",
+      "qr_expired": "The QR code expired. A new one is shown — scan it.",
+      "cannot_connect": "Could not reach Yandex. Try again."
+    },
+    "abort": {
+      "cannot_connect": "Could not get a Yandex QR code.",
+      "exchange_failed": "Yandex confirmed the sign-in, but Domyland did not issue a session. Start again.",
+      "scenario_required": "Domyland requires an extra sign-in step (account choice or registration) that the integration does not support yet. Sign in once in the mobile app and retry.",
+      "place_not_available": "This integration's property is not available in the signed-in account.",
+      "relogin_successful": "Sign-in updated. The integration was reloaded with the new session."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "last_pass": {
+        "name": "Last pass"
+      },
+      "active_passes": {
+        "name": "Active passes"
+      },
+      "passes_today": {
+        "name": "Passes today"
+      },
+      "last_arrival": {
+        "name": "Last arrival"
+      }
+    },
+    "event": {
+      "pass_event": {
+        "name": "Pass event",
+        "state_attributes": {
+          "event_type": {
+            "state": {
+              "created": "Created",
+              "accepted": "Accepted",
+              "arrived": "Arrived",
+              "departed": "Departed",
+              "cancelled": "Cancelled"
+            }
+          }
+        }
+      }
+    },
+    "button": {
+      "refresh": {
+        "name": "Refresh passes"
+      },
+      "cancel_selected": {
+        "name": "Cancel selected pass"
+      },
+      "order_previous": {
+        "name": "Order selected for today"
+      },
+      "order_car": {
+        "name": "Order car for today"
+      },
+      "order_guest": {
+        "name": "Order guest for today"
+      }
+    },
+    "select": {
+      "selected_pass": {
+        "name": "Selected pass"
+      },
+      "previous_visitor": {
+        "name": "Previous visitors"
+      },
+      "car_type": {
+        "name": "Car type"
+      }
+    },
+    "text": {
+      "car_number": {
+        "name": "Plate number"
+      },
+      "car_model": {
+        "name": "Car model"
+      },
+      "guest_name": {
+        "name": "Guest name"
+      }
+    }
+  },
+  "selector": {
+    "kind": {
+      "options": {
+        "courier": "Courier (on foot)",
+        "guest": "Guest (on foot)",
+        "car": "Guest by car",
+        "delivery_car": "Delivery by car",
+        "taxi": "Taxi"
+      }
+    },
+    "car_type": {
+      "options": {
+        "1": "Passenger car",
+        "2": "Truck up to 1.5 t",
+        "3": "Truck 1.5–3 t",
+        "4": "Truck 3–7 t",
+        "5": "Truck over 7 t",
+        "6": "Motorcycle"
+      }
+    }
+  },
+  "services": {
+    "create_pass": {
+      "name": "Create pass",
+      "description": "Orders a one-time Domyland pass. Sent once, never retried.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Place",
+          "description": "Only needed with several places."
+        },
+        "kind": {
+          "name": "Who is coming",
+          "description": "Pass kind."
+        },
+        "service": {
+          "name": "Delivery service",
+          "description": "For couriers and deliveries: pick one or type a custom name."
+        },
+        "name": {
+          "name": "Guest name",
+          "description": "For a guest on foot."
+        },
+        "reg_number": {
+          "name": "Plate number",
+          "description": "For cars, deliveries by car and taxis."
+        },
+        "car_model": {
+          "name": "Car model",
+          "description": "For a guest by car."
+        },
+        "car_type": {
+          "name": "Car type",
+          "description": "For a guest by car."
+        },
+        "arrive": {
+          "name": "When",
+          "description": "Arrival date and time. Defaults to now."
+        },
+        "comment": {
+          "name": "Comment",
+          "description": "Comment for the guards."
+        }
+      }
+    },
+    "cancel_pass": {
+      "name": "Cancel pass",
+      "description": "Cancels a pass by number. Its history is kept.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Place",
+          "description": "Only needed with several places."
+        },
+        "pass_id": {
+          "name": "Pass number",
+          "description": "pass_id from sensor attributes or the create response."
+        }
+      }
+    },
+    "repeat_pass": {
+      "name": "Repeat pass",
+      "description": "Creates a new pass with a previous pass's details, like the app's Repeat. Works for recent visitors from the app's suggestions.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Place",
+          "description": "Only needed with several places."
+        },
+        "pass_id": {
+          "name": "Previous pass number",
+          "description": "pass_id of the pass to repeat."
+        },
+        "arrive": {
+          "name": "When",
+          "description": "Arrival date and time. Defaults to now."
+        },
+        "comment": {
+          "name": "Comment",
+          "description": "Defaults to the previous pass's comment."
+        }
+      }
+    }
+  },
+  "exceptions": {
+    "guest_name_required": {
+      "message": "Enter the guest's name."
+    },
+    "delivery_service_required": {
+      "message": "Enter the delivery service."
+    },
+    "unknown_delivery_service": {
+      "message": "Unknown delivery service number."
+    },
+    "invalid_reg_number": {
+      "message": "The plate number failed the place's check: no spaces, at least one digit."
+    },
+    "car_model_required": {
+      "message": "Enter the car model."
+    },
+    "unknown_car_type": {
+      "message": "Unknown car type."
+    },
+    "parking_place_required": {
+      "message": "Parking requires a parking place."
+    },
+    "unsupported_pass_kind": {
+      "message": "This pass kind is not supported."
+    },
+    "invalid_pass_id": {
+      "message": "Invalid pass number."
+    },
+    "arrive_out_of_range": {
+      "message": "Arrival must be no earlier than 10 minutes ago and no later than 60 days ahead."
+    },
+    "duplicate_request": {
+      "message": "The same pass was sent less than 2 minutes ago. Blocked to avoid a duplicate."
+    },
+    "rate_limited": {
+      "message": "Too many passes in an hour (limit 20). Check your automations."
+    },
+    "pass_not_repeatable": {
+      "message": "This pass cannot be repeated: its visitor is not among the app's recent suggestions."
+    },
+    "pass_not_active": {
+      "message": "The pass is already finished or cancelled."
+    },
+    "no_pass_selected": {
+      "message": "No pass is selected."
+    },
+    "outcome_unknown": {
+      "message": "No response from Domyland: the outcome is unknown. Not retried; check the app."
+    },
+    "create_not_confirmed": {
+      "message": "Domyland replied without a pass number. Check the app before retrying."
+    },
+    "api_rejected": {
+      "message": "Domyland rejected the request."
+    },
+    "authorization_rejected": {
+      "message": "Domyland rejected the session. Re-authenticate in the integration settings."
+    },
+    "network_error": {
+      "message": "Could not reach Domyland."
+    },
+    "api_error": {
+      "message": "Domyland error: {code}."
+    }
+  }
+}

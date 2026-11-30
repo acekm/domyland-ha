@@ -1,0 +1,93 @@
+create_pass:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: domyland_ha
+    kind:
+      required: true
+      default: courier
+      selector:
+        select:
+          translation_key: kind
+          options:
+            - courier
+            - guest
+            - car
+            - delivery_car
+            - taxi
+    service:
+      example: Яндекс Доставка
+      selector:
+        select:
+          custom_value: true
+          options:
+            - Яндекс Доставка
+            - Яндекс Еда
+            - Яндекс Лавка
+            - OZON
+            - ВкусВилл
+            - Купер
+            - Перекрёсток
+    name:
+      example: Иванов Иван
+      selector:
+        text:
+    reg_number:
+      example: А123БВ777
+      selector:
+        text:
+    car_model:
+      example: Kia Rio
+      selector:
+        text:
+    car_type:
+      default: "1"
+      selector:
+        select:
+          translation_key: car_type
+          options:
+            - "1"
+            - "2"
+            - "3"
+            - "4"
+            - "5"
+            - "6"
+    arrive:
+      selector:
+        datetime:
+    comment:
+      selector:
+        text:
+          multiline: true
+
+cancel_pass:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: domyland_ha
+    pass_id:
+      required: true
+      example: "12345678"
+      selector:
+        text:
+
+repeat_pass:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: domyland_ha
+    pass_id:
+      required: true
+      example: "12345678"
+      selector:
+        text:
+    arrive:
+      selector:
+        datetime:
+    comment:
+      selector:
+        text:
+          multiline: true
